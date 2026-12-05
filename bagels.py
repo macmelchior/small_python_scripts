@@ -12,16 +12,16 @@ import random
 
 NUM_OF_DIGITS = 3
 NUM_OF_GUESSES = 10
+NUMBERS = list(range(10))
 
 def generate_number() -> str:
     """
     Generates a secret number that contains only unique digits
     """
     secret_number = ""
-    numbers = list(range(10))
-    random.shuffle(numbers)
+    random.shuffle(NUMBERS)
     for i in range(NUM_OF_DIGITS):
-        secret_number += str(numbers[i])
+        secret_number += str(NUMBERS[i])
     return secret_number
 
 def get_clues(guess: str, secret_num: str) -> str:
@@ -51,3 +51,25 @@ def get_clues(guess: str, secret_num: str) -> str:
     # Sort clues alphabetically to get rid of extra info
     clues.sort()
     return " ".join(clues)
+
+def check_user_input(num: str) -> bool:
+    """
+    Checks if user input is correct.
+
+    Parameters:
+    num (str): User input
+
+    Returns:
+    True: If user input consists of 3 digits
+    False: If any other combination of characters or empty string.
+    """
+    # Empty string
+    if num == "":
+        return False
+    # String not 3 char long
+    if len(num) != 3:
+        return False
+    for i in num:
+        if i not in ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
+            return False
+    return True
