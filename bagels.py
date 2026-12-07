@@ -46,8 +46,9 @@ def get_clues(guess: str, secret_num: str) -> str:
         # Correct number in incorrect position: Pico
         elif guess[i] in secret_num:
             clues.append("Pico")
-    # No correct numbers
-    clues.append("Bagels")
+        # No correct numbers
+    if len(clues) == 0:
+        clues.append("Bagels")
     # Sort clues alphabetically to get rid of extra info
     clues.sort()
     return " ".join(clues)
@@ -73,3 +74,31 @@ def check_user_input(num: str) -> bool:
         if i not in ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
             return False
     return True
+
+def main() -> None:
+    print(f"I am thinking of a {NUM_OF_DIGITS}-digit number. Try to guess what it is.")
+    print("The clues I give are...")
+    print("When I say:    That means:")
+    print("  Bagels       None of the digits is correct.")
+    print("  Pico         One digit is correct but in the wrong position.")
+    print("  Fermi        One digit is correct and in the right position.")
+
+    while True:
+        guessed_number: str = generate_number()
+        guesses_taken: int = 1
+        while guesses_taken <= NUM_OF_GUESSES:
+            user_guess = ""
+            while not check_user_input(user_guess):
+                user_guess = input(f"Your guess: ({guesses_taken}/{NUM_OF_GUESSES}) ")
+            guesses_taken += 1
+            clues = get_clues(user_guess, guessed_number)
+            print(clues)
+            if clues == "You got it!":
+                break
+        play_again: str = input("You lost! Play again? [y/N]: ")
+        if play_again.lower() != "y":
+            break
+
+
+if __name__ == "__main__":
+    main()
