@@ -93,9 +93,9 @@ def main() -> None:
             guesses_taken += 1
             clues = get_clues(user_guess, guessed_number)
             print(clues)
-            if clues == "You got it!":
+            if user_guess == guessed_number:
                 break
-        play_again: str = input("You lost! Play again? [y/N]: ")
+        play_again: str = input("Play again? [y/N]: ")
         if play_again.lower() != "y":
             break
 
