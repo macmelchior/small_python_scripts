@@ -19,7 +19,6 @@ class KgToLbsConverter:
 
         # Input: Kgs
         self.input_kg = tk.DoubleVar()
-        self.input_frame = ttk.Frame(master=root)
         self.input_label_kg = ttk.Label(master=self.input_frame, text="KG: ")
         self.input_field_kg = ttk.Entry(master=self.input_frame, textvariable=self.input_kg)
 
@@ -38,17 +37,40 @@ class KgToLbsConverter:
         # Button
         self.convert_button = ttk.Button(master=root, text="Convert", command=self.convert)
         self.convert_button.grid(column=0, row=2)
- 
+
+        # Which field was edited last
+        self.last_edited = "kg"
+        self.input_field_kg.bind("<KeyRelease>", self.on_kg_key)
+        self.input_field_lbs.bind("<KeyRelease>", self.on_lbs_key)
+
+    def on_kg_key(self, *args):
+        """
+        Sets the last_edited property to kg.
+        Parameters:
+            *args: Optional argument for object tkinter passes when bound action fires (key release).
+        """
+        self.last_edited = "kg"
+
+    def on_lbs_key(self, event):
+        """
+        Sets the last_edited property to lbs.
+        Parameters:
+            *args: Optional argument for object tkinter passes when bound action fires (key release).
+        """
+        self.last_edited = "lbs"
 
     def convert(self):
-        kg = self.input_kg.get()
-        lbs = self.input_lbs.get()
-        
-
-        print(f"Converted {kg} kgs to {lbs} lbs.")
-        
-
-
+        if self.last_edited == "kg":
+            kg = self.input_kg.get()
+            lbs = kg * KG_TO_LBS
+            self.input_lbs.set(lbs)
+            print(f"Converted {kg} kg to {lbs} lbs.")
+        if self.last_edited == "lbs":
+            lbs = self.input_lbs.get()
+            kg = lbs / KG_TO_LBS
+            self.input_kg.set(kg)
+            print(f"Converted {lbs} lbs to {kg} kg.")
+          
 
 window = tk.Tk()
 converter = KgToLbsConverter(window)
