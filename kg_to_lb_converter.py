@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 
-# 1kg = 2.205 lb
+KG_TO_LBS = 2.20462
 
 class KgToLbsConverter:
     def __init__(self, root):
@@ -14,27 +14,36 @@ class KgToLbsConverter:
         self.title_label = ttk.Label(master=root, text="Kg to Lbs converter", font="Arial 26")
         self.title_label.grid(column=0, row=0, pady=20)
 
-        # Input
-        self.input_int = tk.IntVar()
+        # Input frame
         self.input_frame = ttk.Frame(master=root)
-        self.input_field = ttk.Entry(master=self.input_frame, textvariable=self.input_int)
+
+        # Input: Kgs
+        self.input_kg = tk.DoubleVar()
+        self.input_frame = ttk.Frame(master=root)
+        self.input_label_kg = ttk.Label(master=self.input_frame, text="KG: ")
+        self.input_field_kg = ttk.Entry(master=self.input_frame, textvariable=self.input_kg)
+
+        # Input: Lbs
+        self.input_lbs = tk.DoubleVar()
+        self.input_label_lbs = ttk.Label(master=self.input_frame, text="LBS: ")
+        self.input_field_lbs = ttk.Entry(master=self.input_frame, textvariable=self.input_lbs)
+
+        # Place inputs
+        self.input_frame.grid(column=0, row=1, pady=10)
+        self.input_label_kg.grid(column=0, row=0, pady=10)
+        self.input_field_kg.grid(column=1, row=0)
+        self.input_label_lbs.grid(column=0, row=1)
+        self.input_field_lbs.grid(column=1, row=1)
         
         # Button
-        self.convert_button = ttk.Button(master=self.input_frame, text="Convert", command=self.convert)
-        
-        self.input_frame.grid(column=0, row=1, pady=20)
-        self.input_field.grid(column=0, row=0, padx=20)
-        self.convert_button.grid(column=1, row=0)
-
-        # Output
-        self.output_double = tk.DoubleVar()
-        self.output_label = ttk.Label(master=root, font="Arial 26", textvariable=self.output_double)
-        self.output_label.grid(column=0, row=2)
+        self.convert_button = ttk.Button(master=root, text="Convert", command=self.convert)
+        self.convert_button.grid(column=0, row=2)
+ 
 
     def convert(self):
-        kg = self.input_int.get()
-        lbs = kg * 2.205
-        self.output_double.set(lbs)
+        kg = self.input_kg.get()
+        lbs = self.input_lbs.get()
+        
 
         print(f"Converted {kg} kgs to {lbs} lbs.")
         
