@@ -18,12 +18,12 @@ class KgToLbsConverter:
         self.input_frame = ttk.Frame(master=root)
 
         # Input: Kgs
-        self.input_kg = tk.DoubleVar()
+        self.input_kg = tk.StringVar()
         self.input_label_kg = ttk.Label(master=self.input_frame, text="KG: ")
         self.input_field_kg = ttk.Entry(master=self.input_frame, textvariable=self.input_kg)
 
         # Input: Lbs
-        self.input_lbs = tk.DoubleVar()
+        self.input_lbs = tk.StringVar()
         self.input_label_lbs = ttk.Label(master=self.input_frame, text="LBS: ")
         self.input_field_lbs = ttk.Entry(master=self.input_frame, textvariable=self.input_lbs)
 
@@ -61,14 +61,14 @@ class KgToLbsConverter:
 
     def convert(self):
         if self.last_edited == "kg":
-            kg = self.input_kg.get()
+            kg = float(self.input_kg.get())
             lbs = kg * KG_TO_LBS
-            self.input_lbs.set(lbs)
+            self.input_lbs.set(str(f"{lbs:.3f}"))
             print(f"Converted {kg} kg to {lbs} lbs.")
         if self.last_edited == "lbs":
-            lbs = self.input_lbs.get()
+            lbs = float(self.input_lbs.get())
             kg = lbs / KG_TO_LBS
-            self.input_kg.set(kg)
+            self.input_kg.set(str(f"{kg:.3f}"))
             print(f"Converted {lbs} lbs to {kg} kg.")
           
 
