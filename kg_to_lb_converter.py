@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+import ttkbootstrap as ttk
 
 KG_TO_LBS = 2.20462
 
