@@ -68,4 +68,19 @@ def print_board() -> None:
     # Coordinates at the bottom
     print_x_coordinates("bottom")
 
+def generate_chests(num_of_chests: int) -> list:
+    """
+    Generates a list of tresure chest coordinate pairs.
+    Each coordinate pair is a list of two int values.
+    
+    Parameters:
+    num_of_chests: int - The number of coordinate pairs to generate.
+    """
+    chests: list = []
+    while len(chests) < num_of_chests:
+        chest: list = [random.randint(0, 59), random.randint(0, 14)]
+        if chest not in chests:
+            chests.append(chest)
+    return chests
+
 print_board()
