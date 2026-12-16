@@ -83,4 +83,7 @@ def generate_chests(num_of_chests: int) -> list:
             chests.append(chest)
     return chests
 
+def check_move(x: int, y: int):
+    return 0 <= x <= 59 and 0 <= y <= 14 
+
 print_board()
