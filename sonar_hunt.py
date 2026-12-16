@@ -11,7 +11,10 @@ import math
 BOARD_WIDTH = 60
 BOARD_HEIGHT = 16
 
-def generate_board():
+def generate_board() -> list:
+    """
+    Generates initial board to be displayed.
+    """
     board: list = []
     for x in range(BOARD_WIDTH):
         board.append([])
@@ -23,13 +26,22 @@ def generate_board():
     return board
 
 def print_x_coordinates(side: str) -> None:
+    """
+    Helper function which prints x coordinates on top or bottom of board.
+    There is a tens row (going from 1 to 5) and digits row (0-9 * 6).
+    This formatting is implemented to avoid issues with unequal ocean cell sizes.
+    Top row is tens first, then digits, bottom row is digits first, then thens.
+
+    Parameters:
+    side: str - Whether it is a top row or a bottom row.
+    """
     # Tens line
     tens_line: str = " " * 5 # Initial space on left
     for i in range(1, 6):
         tens_line += " " * 9 + str(i)
      
     # Digits line
-    digits_line = (" " * 4) + ("0123456789" * 6)
+    digits_line: str = (" " * 4) + ("0123456789" * 6)
 
     if side == "top":
         print(tens_line)
@@ -39,11 +51,14 @@ def print_x_coordinates(side: str) -> None:
         print(tens_line)
 
 def print_board() -> None:
+    """
+    Prints the current board.
+    """
     # Coordinates on top
     print_x_coordinates("top")
 
     # Board
-    board = generate_board()
+    board: list = generate_board()
     for y in range(BOARD_HEIGHT):
         print(f" {str(y).ljust(3)}", end="")
         for x in range(BOARD_WIDTH):
