@@ -75,6 +75,9 @@ def generate_chests(num_of_chests: int) -> list:
     
     Parameters:
     num_of_chests: int - The number of coordinate pairs to generate.
+
+    Returns:
+    A list of chest coordinate pairs.
     """
     chests: list = []
     while len(chests) < num_of_chests:
@@ -83,7 +86,12 @@ def generate_chests(num_of_chests: int) -> list:
             chests.append(chest)
     return chests
 
-def check_move(x: int, y: int):
+def check_move(x: int, y: int) -> bool:
+    """
+    Check if coordinates are on board (0-59 for x axis, 0-14 for y axis).
+
+    Returns true or false.
+    """
     return 0 <= x <= 59 and 0 <= y <= 14 
 
 print_board()
