@@ -94,4 +94,43 @@ def check_move(x: int, y: int) -> bool:
     """
     return 0 <= x <= 59 and 0 <= y <= 14 
 
+def place_move(board: list, chests: list, x: int, y: int):
+    # Initialize the variable for smallest distance. 
+    # Give it unrealistic value so first evaluation is always True
+    smallest_distance = 100
+
+    for chest in chests:
+        # Calculate distance from sonar to chest using the Pythagorean theorem
+        a = x - chest[0]
+        b = y - chest[1]
+        c = math.sqrt(a** 2 + b ** 2)
+        # Assign to smallest distance variable
+        if c < smallest_distance:
+            smallest_distance = c
+
+        # Check if sonar hit the treasure
+        if smallest_distance == 0:
+            chests.remove(chest)
+            return "You have found a sunken treasure chest!"
+        else:
+            if smallest_distance < 10:
+                board[x][y] = str(smallest_distance)
+                return f"Treasure detected at distance of {smallest_distance} from the sonar."
+            else:
+                board[x][y] = "X"
+                return "No treasure chest within sonar range."
+
+def enter_player_move(previous_moves: list) -> list[int]:
+    print("Enter sonar coordinates separated by space (0-59 0-14): ")
+    while True:
+        user_input = input()
+        if user_input.lower() == "quit":
+            sys.exit()
+        user_input = user_input.split()
+        if len(user_input) == 2 and user_input[0].isdigit() and user_input[1].isdigit() and check_move(int(user_input[0]), int(user_input[1])):
+            if [int(user_input[0]), int(user_input[1])] in previous_moves:
+                print(f"Sonar already placed at {user_input[0]}, {user_input[1]}")
+                continue
+            return [int(user_input[0]), int(user_input[1])]
+
 print_board()
